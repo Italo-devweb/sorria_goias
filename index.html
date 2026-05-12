@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0A0A0A" />
+
+<title>Sorria Goiás Inhumas | Avaliação Odontológica Gratuita no Centro</title>
+<meta name="description" content="Clínica odontológica completa em Inhumas (GO). Implantes, ortodontia, clareamento, próteses e mais. Avaliação 100% gratuita na Praça Belarmino Essado." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://sorriainhumas.com.br/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Sorria Goiás Inhumas | Avaliação Gratuita" />
+<meta property="og:description" content="Volte a sorrir. Avaliação gratuita com equipe especializada na praça central de Inhumas." />
+<meta property="og:image" content="https://sorriainhumas.com.br/og-image.jpg" />
+<meta property="og:locale" content="pt_BR" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sorria Goiás Inhumas | Avaliação Gratuita" />
+<meta name="twitter:description" content="Clínica odontológica completa em Inhumas. Avaliação 100% grátis." />
+
+<!-- Fonts: preconnect + swap -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          body: ['"Inter"', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            yellow: '#FACC15',
+            mustard: '#F59E0B',
+            cream: '#FEF3C7',
+            ink: '#0A0A0A',
+            offwhite: '#FFFBEB',
+          },
+          ink: {
+            900: '#18181B',
+            500: '#52525B',
+            200: '#E4E4E7',
+          }
+        },
+        borderRadius: {
+          '4xl': '2rem',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FFFBEB;
+    color: #18181B;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+
+  /* Hero gradient mesh */
+  .hero-mesh {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 20%, rgba(250, 204, 21, 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(245, 158, 11, 0.12), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(250, 204, 21, 0.06), transparent 70%);
+    animation: meshRotate 60s linear infinite;
+  }
+  @keyframes meshRotate {
+    0%   { transform: rotate(0deg) scale(1); opacity: 0.85; }
+    50%  { transform: rotate(180deg) scale(1.05); opacity: 1; }
+    100% { transform: rotate(360deg) scale(1); opacity: 0.85; }
+  }
+
+  /* Reveal animations (controlled by JS) */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* Hero staggered */
+  .hero-anim { opacity: 0; transform: translateY(20px); transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .hero-anim.in { opacity: 1; transform: translateY(0); }
+
+  /* Card hover */
+  .card-hover { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease, border-color 300ms ease; }
+  .card-hover:hover { transform: translateY(-4px); }
+  .card-hover .card-icon { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .card-hover:hover .card-icon { transform: scale(1.1); }
+
+  /* Primary CTA glow */
+  .cta-primary { transition: transform 250ms ease, box-shadow 300ms ease; }
+  .cta-primary:hover { transform: scale(1.02); box-shadow: 0 20px 50px -10px rgba(250, 204, 21, 0.55), 0 0 30px rgba(250, 204, 21, 0.35); }
+
+  /* Focus visible */
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid #FACC15;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  /* FAQ accordion */
+  .faq-item summary { list-style: none; cursor: pointer; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item .faq-icon { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+
+  /* Sticky CTA mobile */
+  .sticky-cta-mobile {
+    transform: translateY(120%);
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sticky-cta-mobile.show { transform: translateY(0); }
+
+  /* WhatsApp float pulse */
+  .wa-float { transition: transform 250ms ease, box-shadow 300ms ease; }
+  .wa-float:hover { transform: scale(1.08); box-shadow: 0 16px 40px -8px rgba(250, 204, 21, 0.6); }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-mesh { animation: none; }
+    .reveal, .hero-anim { transition: none; opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+
+<body class="font-body antialiased">
+
+<!-- ============ HEADER ============ -->
+<header class="absolute top-0 left-0 right-0 z-30">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between">
+    <!-- TODO: substituir pelo logo oficial em SVG/PNG -->
+    <a href="#" class="flex items-center gap-2 text-white">
+      <span class="w-9 h-9 rounded-2xl bg-brand-yellow grid place-items-center text-brand-ink font-display font-bold text-lg">S</span>
+      <span class="font-display font-semibold text-lg tracking-tight">Sorria Goiás <span class="text-brand-yellow">· Inhumas</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-white/80">
+      <a href="#especialidades" class="hover:text-white transition">Especialidades</a>
+      <a href="#como-funciona" class="hover:text-white transition">Como funciona</a>
+      <a href="#equipe" class="hover:text-white transition">Equipe</a>
+      <a href="#localizacao" class="hover:text-white transition">Onde estamos</a>
+      <a href="#faq" class="hover:text-white transition">FAQ</a>
+    </nav>
+    <a href="https://wa.me/5562996807670?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20gratuita"
+       target="_blank" rel="noopener"
+       class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-3xl bg-brand-yellow text-brand-ink font-semibold text-sm hover:bg-brand-mustard transition">
+       Agendar
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative overflow-hidden bg-brand-ink text-white pt-28 pb-20 sm:pt-32 sm:pb-28 lg:pt-40 lg:pb-32">
+  <!-- gradient mesh background -->
+  <div aria-hidden="true" class="absolute inset-0 hero-mesh"></div>
+  <!-- noise overlay -->
+  <div aria-hidden="true" class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 text-center">
+    <p class="hero-anim text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-brand-yellow mb-6"
+       style="transition-delay: 0ms">
+      Clínica Odontológica em Inhumas
+    </p>
+
+    <h1 class="hero-anim font-display font-bold text-white text-4xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[1.05] max-w-5xl mx-auto"
+        style="transition-delay: 150ms">
+      Volte a sorrir.<br />
+      A <span class="text-brand-yellow">avaliação</span> é por nossa conta.
+    </h1>
+
+    <p class="hero-anim text-base sm:text-lg lg:text-xl text-white/70 max-w-2xl mx-auto mt-6 sm:mt-8 leading-relaxed"
+       style="transition-delay: 300ms">
+      Implantes, ortodontia, clareamento e tratamento completo. Praça central de Inhumas, ambiente climatizado, equipe especializada.
+    </p>
+
+    <div class="hero-anim flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10"
+         style="transition-delay: 450ms">
+      <a href="https://wa.me/5562996807670?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20gratuita"
+         target="_blank" rel="noopener"
+         class="cta-primary inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-4 rounded-3xl bg-brand-yellow text-brand-ink font-display font-bold text-base sm:text-lg shadow-[0_15px_40px_-10px_rgba(250,204,21,0.45)]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4 7.94 7.94 0 0 0 5.1 15.91L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.01A7.94 7.94 0 0 0 20 11.95a7.9 7.9 0 0 0-2.4-5.63zm-5.55 12.2h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.49.65.67-2.43-.16-.25a6.59 6.59 0 0 1-1.01-3.51 6.6 6.6 0 0 1 11.27-4.67 6.55 6.55 0 0 1 1.93 4.67 6.6 6.6 0 0 1-6.6 6.6zm3.62-4.94c-.2-.1-1.17-.58-1.36-.65-.18-.07-.31-.1-.45.1-.13.2-.5.65-.62.78-.11.13-.23.15-.43.05a5.43 5.43 0 0 1-1.6-.99 6 6 0 0 1-1.1-1.38c-.12-.2 0-.31.09-.41.09-.1.2-.23.3-.35.1-.12.13-.2.2-.33.06-.13.03-.25-.02-.35-.05-.1-.45-1.09-.62-1.49-.16-.39-.33-.34-.45-.34l-.38-.01c-.13 0-.34.05-.52.25-.18.2-.69.67-.69 1.65 0 .97.71 1.92.81 2.05.1.13 1.4 2.13 3.4 2.99.47.2.85.32 1.14.42.48.15.92.13 1.27.08.39-.06 1.17-.48 1.34-.95.17-.46.17-.86.12-.95-.05-.09-.18-.14-.38-.24z"/>
+        </svg>
+        Agendar avaliação grátis
+      </a>
+      <a href="#especialidades"
+         class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-4 rounded-3xl border border-white/20 text-white font-medium text-base hover:bg-white/5 transition backdrop-blur-md">
+        Ver tratamentos
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </div>
+
+    <!-- Stats / glass cards -->
+    <div class="hero-anim mt-14 sm:mt-20 grid grid-cols-3 gap-3 sm:gap-5 max-w-3xl mx-auto" style="transition-delay: 600ms">
+      <div class="rounded-2xl backdrop-blur-md bg-white/5 border border-white/10 p-4 sm:p-6">
+        <div class="font-display font-bold text-3xl sm:text-5xl text-brand-yellow"><span class="counter" data-target="30">0</span>+</div>
+        <div class="text-xs sm:text-sm text-white/70 mt-1 leading-tight">clínicas em Goiás</div>
+      </div>
+      <div class="rounded-2xl backdrop-blur-md bg-white/5 border border-white/10 p-4 sm:p-6">
+        <div class="font-display font-bold text-3xl sm:text-5xl text-brand-yellow"><span class="counter" data-target="5">0</span>+</div>
+        <div class="text-xs sm:text-sm text-white/70 mt-1 leading-tight">anos em Inhumas</div>
+      </div>
+      <div class="rounded-2xl backdrop-blur-md bg-white/5 border border-white/10 p-4 sm:p-6">
+        <div class="font-display font-bold text-3xl sm:text-5xl text-brand-yellow"><span class="counter" data-target="100">0</span>%</div>
+        <div class="text-xs sm:text-sm text-white/70 mt-1 leading-tight">avaliação grátis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUE ESCOLHER ============ -->
+<section class="py-20 sm:py-28 bg-brand-offwhite">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-mustard mb-4">Por que a Sorria Goiás</p>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-ink-900 leading-[1.05]">
+        Cuidado de rede,<br />
+        atendimento de gente.
+      </h2>
+      <p class="text-ink-500 text-base sm:text-lg mt-5 max-w-xl">
+        Mais de 30 unidades pelo estado, todas operando com o mesmo padrão de qualidade. Aqui em Inhumas, na praça central, com gente da sua cidade.
+      </p>
+    </div>
+
+    <!-- Bento grid -->
+    <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 auto-rows-[minmax(180px,auto)]">
+      <!-- Card grande -->
+      <div class="reveal card-hover md:col-span-2 md:row-span-2 rounded-3xl bg-brand-ink text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div aria-hidden="true" class="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-brand-yellow/15 blur-3xl"></div>
+        <div class="card-icon w-14 h-14 rounded-2xl bg-brand-yellow grid place-items-center text-brand-ink relative">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div class="relative">
+          <h3 class="font-display font-bold text-2xl sm:text-4xl mt-6">Avaliação 100% gratuita</h3>
+          <p class="text-white/70 text-sm sm:text-base mt-3 max-w-md">
+            Você vem, conversa com a equipe, faz a avaliação completa e leva pra casa um plano sob medida. Sem compromisso, sem pegadinha.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-6 sm:p-7">
+        <div class="card-icon w-12 h-12 rounded-2xl bg-brand-cream grid place-items-center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-xl text-ink-900 mt-5">Rede consolidada</h3>
+        <p class="text-ink-500 text-sm mt-2">+30 clínicas Sorria Goiás espalhadas pelo estado.</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-6 sm:p-7">
+        <div class="card-icon w-12 h-12 rounded-2xl bg-brand-cream grid place-items-center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-xl text-ink-900 mt-5">Equipe especializada</h3>
+        <p class="text-ink-500 text-sm mt-2">Dentistas com CRO ativo em cada especialidade.</p>
+      </div>
+
+      <div class="reveal card-hover md:col-span-2 rounded-3xl bg-brand-cream p-6 sm:p-7 flex items-center gap-5">
+        <div class="card-icon w-14 h-14 shrink-0 rounded-2xl bg-brand-yellow grid place-items-center">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-semibold text-xl text-ink-900">Biossegurança e conforto</h3>
+          <p class="text-ink-500 text-sm mt-1.5">Ambiente climatizado e protocolos de esterilização rigorosos em cada atendimento.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESPECIALIDADES ============ -->
+<section id="especialidades" class="py-20 sm:py-28 bg-brand-cream">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 sm:mb-16">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-mustard mb-4">O que tratamos</p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-ink-900 leading-[1.05]">
+          Todas as especialidades,<br />
+          um endereço só.
+        </h2>
+      </div>
+      <p class="text-ink-500 text-base sm:text-lg max-w-md">
+        Do bebê ao idoso, da limpeza ao implante. Você não precisa pular de clínica em clínica.
+      </p>
+    </div>
+
+    <!-- Bento grid 9 cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 auto-rows-[minmax(150px,auto)]">
+
+      <!-- Card destaque: Implantes -->
+      <div class="reveal card-hover col-span-2 row-span-2 rounded-3xl bg-brand-ink text-white p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div aria-hidden="true" class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-brand-yellow/20 blur-3xl"></div>
+        <div class="relative">
+          <div class="card-icon inline-flex w-14 h-14 rounded-2xl bg-brand-yellow text-brand-ink items-center justify-center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 9l7-7 7 7M5 15l7 7 7-7"/></svg>
+          </div>
+        </div>
+        <div class="relative">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-yellow">Destaque</span>
+          <h3 class="font-display font-bold text-3xl sm:text-4xl mt-2">Implantes dentários</h3>
+          <p class="text-white/70 text-sm sm:text-base mt-3 max-w-sm">
+            Reposição de um, vários ou todos os dentes com técnica moderna e planejamento individual.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card destaque: Ortodontia -->
+      <div class="reveal card-hover col-span-2 row-span-2 rounded-3xl bg-white border border-ink-200 p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div aria-hidden="true" class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-brand-yellow/30 blur-3xl"></div>
+        <div class="relative">
+          <div class="card-icon inline-flex w-14 h-14 rounded-2xl bg-brand-cream text-brand-mustard items-center justify-center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+          </div>
+        </div>
+        <div class="relative">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-mustard">Destaque</span>
+          <h3 class="font-display font-bold text-3xl sm:text-4xl mt-2 text-ink-900">Ortodontia</h3>
+          <p class="text-ink-500 text-sm sm:text-base mt-3 max-w-sm">
+            Aparelho fixo, autoligado e alinhadores. Plano de tratamento sob medida pra cada sorriso.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card médio: Clareamento -->
+      <div class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-5 sm:p-6">
+        <div class="card-icon w-11 h-11 rounded-2xl bg-brand-cream grid place-items-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg text-ink-900 mt-4">Clareamento</h3>
+        <p class="text-ink-500 text-xs sm:text-sm mt-1.5">Dentes mais brancos em poucas sessões.</p>
+      </div>
+
+      <!-- Card médio: Próteses -->
+      <div class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-5 sm:p-6">
+        <div class="card-icon w-11 h-11 rounded-2xl bg-brand-cream grid place-items-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg text-ink-900 mt-4">Próteses</h3>
+        <p class="text-ink-500 text-xs sm:text-sm mt-1.5">Fixas, removíveis e sobre implante.</p>
+      </div>
+
+      <!-- Card médio: Tratamento de canal -->
+      <div class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-5 sm:p-6">
+        <div class="card-icon w-11 h-11 rounded-2xl bg-brand-cream grid place-items-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 6 6 10 6 14a6 6 0 0 0 12 0c0-4-2-8-6-12z"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg text-ink-900 mt-4">Canal</h3>
+        <p class="text-ink-500 text-xs sm:text-sm mt-1.5">Endodontia sem dor, com tecnologia.</p>
+      </div>
+
+      <!-- Card médio: Limpeza -->
+      <div class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-5 sm:p-6">
+        <div class="card-icon w-11 h-11 rounded-2xl bg-brand-cream grid place-items-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg text-ink-900 mt-4">Limpeza</h3>
+        <p class="text-ink-500 text-xs sm:text-sm mt-1.5">Profilaxia e remoção de tártaro.</p>
+      </div>
+
+      <!-- Card médio: Odontopediatria -->
+      <div class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-5 sm:p-6">
+        <div class="card-icon w-11 h-11 rounded-2xl bg-brand-cream grid place-items-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg text-ink-900 mt-4">Odontopediatria</h3>
+        <p class="text-ink-500 text-xs sm:text-sm mt-1.5">Cuidado especial pras crianças.</p>
+      </div>
+
+      <!-- Card médio: Cirurgia -->
+      <div class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-5 sm:p-6">
+        <div class="card-icon w-11 h-11 rounded-2xl bg-brand-cream grid place-items-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3l3 3-9.4 9.4H5.3v-3z"/><path d="M16 4l4 4"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg text-ink-900 mt-4">Cirurgia</h3>
+        <p class="text-ink-500 text-xs sm:text-sm mt-1.5">Extrações e siso com segurança.</p>
+      </div>
+
+      <!-- Card médio: Odontogeriatria -->
+      <div class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-5 sm:p-6">
+        <div class="card-icon w-11 h-11 rounded-2xl bg-brand-cream grid place-items-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg text-ink-900 mt-4">Odontogeriatria</h3>
+        <p class="text-ink-500 text-xs sm:text-sm mt-1.5">Atenção a quem tem mais história.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section id="como-funciona" class="py-20 sm:py-28 bg-brand-offwhite">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-3xl mb-14 sm:mb-20">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-mustard mb-4">Sua primeira visita</p>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-ink-900 leading-[1.05]">
+        Três passos.<br />
+        Sem complicação.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <!-- Passo 1 -->
+      <div class="reveal relative">
+        <div class="font-display font-bold text-7xl sm:text-8xl text-brand-yellow/40 leading-none">01</div>
+        <h3 class="font-display font-bold text-2xl text-ink-900 mt-4">Agende pelo WhatsApp</h3>
+        <p class="text-ink-500 text-base mt-3 max-w-xs">Manda mensagem, escolhe o horário que te encaixa. Sem fila, sem espera.</p>
+      </div>
+
+      <!-- Passo 2 -->
+      <div class="reveal relative">
+        <div class="font-display font-bold text-7xl sm:text-8xl text-brand-yellow/40 leading-none">02</div>
+        <h3 class="font-display font-bold text-2xl text-ink-900 mt-4">Faça sua avaliação grátis</h3>
+        <p class="text-ink-500 text-base mt-3 max-w-xs">Você chega, nossa equipe avalia tudo com calma e tira suas dúvidas.</p>
+      </div>
+
+      <!-- Passo 3 -->
+      <div class="reveal relative">
+        <div class="font-display font-bold text-7xl sm:text-8xl text-brand-yellow/40 leading-none">03</div>
+        <h3 class="font-display font-bold text-2xl text-ink-900 mt-4">Receba seu plano</h3>
+        <p class="text-ink-500 text-base mt-3 max-w-xs">Plano de tratamento detalhado, com valores claros. Você decide sem pressão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANTES & DEPOIS ============ -->
+<section class="py-20 sm:py-28 bg-brand-cream">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 sm:mb-16">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-mustard mb-4">Resultados reais</p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-ink-900 leading-[1.05]">
+          Antes & depois<br />
+          de quem confiou.
+        </h2>
+      </div>
+      <p class="text-ink-500 text-base sm:text-lg max-w-md">
+        Pacientes de Inhumas que voltaram a sorrir com a gente. Imagens publicadas com consentimento.
+      </p>
+    </div>
+
+    <!-- TODO: substituir os 4 placeholders por fotos reais antes/depois com termo de consentimento assinado -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+      <!-- TODO: foto real antes/depois caso 1 -->
+      <div class="reveal aspect-[4/3] rounded-3xl bg-gradient-to-br from-brand-yellow/20 to-brand-mustard/30 border border-brand-mustard/20 flex items-center justify-center relative overflow-hidden">
+        <div class="text-center px-6">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-yellow grid place-items-center mb-3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <p class="font-display font-semibold text-ink-900">Caso 1 · Antes/Depois</p>
+          <p class="text-ink-500 text-sm mt-1">Implante unitário · 4 meses</p>
+        </div>
+      </div>
+      <!-- TODO: foto real antes/depois caso 2 -->
+      <div class="reveal aspect-[4/3] rounded-3xl bg-gradient-to-br from-brand-yellow/20 to-brand-mustard/30 border border-brand-mustard/20 flex items-center justify-center relative overflow-hidden">
+        <div class="text-center px-6">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-yellow grid place-items-center mb-3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <p class="font-display font-semibold text-ink-900">Caso 2 · Antes/Depois</p>
+          <p class="text-ink-500 text-sm mt-1">Ortodontia · 18 meses</p>
+        </div>
+      </div>
+      <!-- TODO: foto real antes/depois caso 3 -->
+      <div class="reveal aspect-[4/3] rounded-3xl bg-gradient-to-br from-brand-yellow/20 to-brand-mustard/30 border border-brand-mustard/20 flex items-center justify-center relative overflow-hidden">
+        <div class="text-center px-6">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-yellow grid place-items-center mb-3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <p class="font-display font-semibold text-ink-900">Caso 3 · Antes/Depois</p>
+          <p class="text-ink-500 text-sm mt-1">Clareamento · 3 sessões</p>
+        </div>
+      </div>
+      <!-- TODO: foto real antes/depois caso 4 -->
+      <div class="reveal aspect-[4/3] rounded-3xl bg-gradient-to-br from-brand-yellow/20 to-brand-mustard/30 border border-brand-mustard/20 flex items-center justify-center relative overflow-hidden">
+        <div class="text-center px-6">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-yellow grid place-items-center mb-3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <p class="font-display font-semibold text-ink-900">Caso 4 · Antes/Depois</p>
+          <p class="text-ink-500 text-sm mt-1">Prótese fixa · 2 meses</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EQUIPE ============ -->
+<section id="equipe" class="py-20 sm:py-28 bg-brand-offwhite">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-3xl mb-12 sm:mb-16">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-mustard mb-4">Quem te atende</p>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-ink-900 leading-[1.05]">
+        Profissionais<br />
+        de carne e CRO.
+      </h2>
+      <p class="text-ink-500 text-base sm:text-lg mt-5 max-w-xl">
+        Equipe especializada, registrada no Conselho Regional de Odontologia de Goiás, em constante atualização.
+      </p>
+    </div>
+
+    <!-- TODO: substituir pelos dentistas reais com nome, CRO-GO e especialidade -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      <article class="reveal card-hover rounded-3xl bg-white border border-ink-200 overflow-hidden">
+        <div class="aspect-[4/5] bg-gradient-to-br from-brand-cream to-brand-yellow/30 flex items-center justify-center">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h3 class="font-display font-semibold text-lg text-ink-900">Dra. [Nome]</h3>
+          <p class="text-brand-mustard text-sm font-medium mt-1">Implantodontia</p>
+          <p class="text-ink-500 text-xs mt-2">CRO-GO 00000</p>
+        </div>
+      </article>
+
+      <article class="reveal card-hover rounded-3xl bg-white border border-ink-200 overflow-hidden">
+        <div class="aspect-[4/5] bg-gradient-to-br from-brand-cream to-brand-yellow/30 flex items-center justify-center">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h3 class="font-display font-semibold text-lg text-ink-900">Dr. [Nome]</h3>
+          <p class="text-brand-mustard text-sm font-medium mt-1">Ortodontia</p>
+          <p class="text-ink-500 text-xs mt-2">CRO-GO 00000</p>
+        </div>
+      </article>
+
+      <article class="reveal card-hover rounded-3xl bg-white border border-ink-200 overflow-hidden">
+        <div class="aspect-[4/5] bg-gradient-to-br from-brand-cream to-brand-yellow/30 flex items-center justify-center">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h3 class="font-display font-semibold text-lg text-ink-900">Dra. [Nome]</h3>
+          <p class="text-brand-mustard text-sm font-medium mt-1">Odontopediatria</p>
+          <p class="text-ink-500 text-xs mt-2">CRO-GO 00000</p>
+        </div>
+      </article>
+
+      <article class="reveal card-hover rounded-3xl bg-white border border-ink-200 overflow-hidden">
+        <div class="aspect-[4/5] bg-gradient-to-br from-brand-cream to-brand-yellow/30 flex items-center justify-center">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h3 class="font-display font-semibold text-lg text-ink-900">Dr. [Nome]</h3>
+          <p class="text-brand-mustard text-sm font-medium mt-1">Clínica geral / Endodontia</p>
+          <p class="text-ink-500 text-xs mt-2">CRO-GO 00000</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="py-20 sm:py-28 bg-brand-offwhite">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-3xl mb-12 sm:mb-16">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-mustard mb-4">Quem já passou por aqui</p>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-ink-900 leading-[1.05]">
+        Pacientes contam<br />
+        a história deles.
+      </h2>
+    </div>
+
+    <!-- TODO: substituir por depoimentos reais (texto + nome + foto/iniciais + bairro de Inhumas se possível) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+      <figure class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-7 sm:p-8 relative">
+        <div class="font-display font-bold text-7xl text-brand-yellow leading-none" aria-hidden="true">"</div>
+        <blockquote class="text-ink-900 text-base sm:text-lg leading-relaxed -mt-4">
+          Cheguei com vergonha de sorrir. Saí com plano feito e preço que cabia. Hoje, dois anos depois, é a minha clínica.
+        </blockquote>
+        <figcaption class="mt-6 pt-6 border-t border-ink-200 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-brand-cream grid place-items-center font-display font-bold text-brand-mustard">M</div>
+          <div>
+            <div class="font-semibold text-ink-900 text-sm">Maria S.</div>
+            <div class="text-ink-500 text-xs">Inhumas · paciente desde 2023</div>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-7 sm:p-8 relative">
+        <div class="font-display font-bold text-7xl text-brand-yellow leading-none" aria-hidden="true">"</div>
+        <blockquote class="text-ink-900 text-base sm:text-lg leading-relaxed -mt-4">
+          Trouxe minha filha pra primeira consulta dela. A odontopediatra tem paciência de santa, ela já pede pra voltar.
+        </blockquote>
+        <figcaption class="mt-6 pt-6 border-t border-ink-200 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-brand-cream grid place-items-center font-display font-bold text-brand-mustard">J</div>
+          <div>
+            <div class="font-semibold text-ink-900 text-sm">Juliana M.</div>
+            <div class="text-ink-500 text-xs">Inhumas · mãe da Cecília</div>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal card-hover rounded-3xl bg-white border border-ink-200 p-7 sm:p-8 relative">
+        <div class="font-display font-bold text-7xl text-brand-yellow leading-none" aria-hidden="true">"</div>
+        <blockquote class="text-ink-900 text-base sm:text-lg leading-relaxed -mt-4">
+          Fiz três implantes parcelados. Atendimento sério, sem empurrar tratamento. Recomendo pra família toda.
+        </blockquote>
+        <figcaption class="mt-6 pt-6 border-t border-ink-200 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-brand-cream grid place-items-center font-display font-bold text-brand-mustard">R</div>
+          <div>
+            <div class="font-semibold text-ink-900 text-sm">Roberto P.</div>
+            <div class="text-ink-500 text-xs">Goianira · paciente desde 2024</div>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCALIZAÇÃO ============ -->
+<section id="localizacao" class="py-20 sm:py-28 bg-brand-cream">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-3xl mb-12 sm:mb-16">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-mustard mb-4">Onde estamos</p>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-ink-900 leading-[1.05]">
+        Na praça central<br />
+        de Inhumas.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
+      <!-- Mapa -->
+      <div class="reveal lg:col-span-3 rounded-3xl overflow-hidden border border-ink-200 shadow-sm aspect-[4/3] lg:aspect-auto lg:min-h-[460px]">
+        <iframe
+          src="https://www.google.com/maps?q=Pra%C3%A7a+Belarmino+Essado,+8,+Inhumas+-+GO&output=embed"
+          width="100%" height="100%" style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa da Sorria Goiás Inhumas">
+        </iframe>
+      </div>
+
+      <!-- Info -->
+      <div class="reveal lg:col-span-2 rounded-3xl bg-brand-ink text-white p-7 sm:p-9 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-10 h-10 rounded-2xl bg-brand-yellow grid place-items-center text-brand-ink">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span class="text-sm font-semibold uppercase tracking-wider text-brand-yellow">Endereço</span>
+          </div>
+          <p class="font-display font-semibold text-xl sm:text-2xl leading-snug">
+            Praça Belarmino Essado, 8<br />
+            Centro · Inhumas — GO<br />
+            CEP 75.400-525
+          </p>
+
+          <div class="mt-7 pt-7 border-t border-white/10">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-2xl bg-white/10 grid place-items-center text-brand-yellow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </span>
+              <span class="text-sm font-semibold uppercase tracking-wider text-white/60">Horário</span>
+            </div>
+            <!-- TODO: confirmar horário real de funcionamento da unidade -->
+            <p class="text-white/80 text-base leading-relaxed">
+              Segunda a sexta · 08h às 19h<br />
+              Sábado · 08h às 13h
+            </p>
+          </div>
+        </div>
+
+        <a href="https://wa.me/5562996807670?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20gratuita"
+           target="_blank" rel="noopener"
+           class="cta-primary mt-8 inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-3xl bg-brand-yellow text-brand-ink font-display font-bold text-base sm:text-lg shadow-[0_15px_40px_-10px_rgba(250,204,21,0.45)]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4 7.94 7.94 0 0 0 5.1 15.91L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.01A7.94 7.94 0 0 0 20 11.95a7.9 7.9 0 0 0-2.4-5.63zm-5.55 12.2h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.49.65.67-2.43-.16-.25a6.59 6.59 0 0 1-1.01-3.51 6.6 6.6 0 0 1 11.27-4.67 6.55 6.55 0 0 1 1.93 4.67 6.6 6.6 0 0 1-6.6 6.6zm3.62-4.94c-.2-.1-1.17-.58-1.36-.65-.18-.07-.31-.1-.45.1-.13.2-.5.65-.62.78-.11.13-.23.15-.43.05a5.43 5.43 0 0 1-1.6-.99 6 6 0 0 1-1.1-1.38c-.12-.2 0-.31.09-.41.09-.1.2-.23.3-.35.1-.12.13-.2.2-.33.06-.13.03-.25-.02-.35-.05-.1-.45-1.09-.62-1.49-.16-.39-.33-.34-.45-.34l-.38-.01c-.13 0-.34.05-.52.25-.18.2-.69.67-.69 1.65 0 .97.71 1.92.81 2.05.1.13 1.4 2.13 3.4 2.99.47.2.85.32 1.14.42.48.15.92.13 1.27.08.39-.06 1.17-.48 1.34-.95.17-.46.17-.86.12-.95-.05-.09-.18-.14-.38-.24z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-20 sm:py-28 bg-brand-offwhite">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8">
+    <div class="reveal text-center mb-12 sm:mb-16">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-mustard mb-4">Perguntas frequentes</p>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-ink-900 leading-[1.05]">
+        A gente já<br />
+        te responde aqui.
+      </h2>
+    </div>
+
+    <div class="space-y-3">
+      <details class="faq-item reveal rounded-2xl border border-ink-200 bg-white p-5 sm:p-6">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-semibold text-lg sm:text-xl text-ink-900">A avaliação é realmente gratuita?</h3>
+          <span class="faq-icon shrink-0 w-9 h-9 rounded-full bg-brand-cream grid place-items-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <p class="text-ink-500 text-base leading-relaxed mt-4">
+          Sim, 100% gratuita. Você vem, conversa com o dentista, faz a avaliação clínica e leva o plano de tratamento sem custo nenhum. Você só paga se decidir iniciar o tratamento.
+        </p>
+      </details>
+
+      <details class="faq-item reveal rounded-2xl border border-ink-200 bg-white p-5 sm:p-6">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-semibold text-lg sm:text-xl text-ink-900">Aceitam parcelamento?</h3>
+          <span class="faq-icon shrink-0 w-9 h-9 rounded-full bg-brand-cream grid place-items-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <!-- TODO: confirmar formas de pagamento (cartão, parcelas, pix, boleto) -->
+        <p class="text-ink-500 text-base leading-relaxed mt-4">
+          Sim. Trabalhamos com diferentes formas de pagamento e parcelamento, ajustadas ao tratamento e ao seu bolso. As condições são apresentadas junto com o plano, na própria avaliação.
+        </p>
+      </details>
+
+      <details class="faq-item reveal rounded-2xl border border-ink-200 bg-white p-5 sm:p-6">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-semibold text-lg sm:text-xl text-ink-900">Têm convênio odontológico?</h3>
+          <span class="faq-icon shrink-0 w-9 h-9 rounded-full bg-brand-cream grid place-items-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <!-- TODO: listar convênios aceitos (Uniodonto, Amil Dental, etc.) -->
+        <p class="text-ink-500 text-base leading-relaxed mt-4">
+          Atendemos alguns convênios odontológicos. Manda mensagem no WhatsApp informando o seu plano que a recepção confirma se aceitamos.
+        </p>
+      </details>
+
+      <details class="faq-item reveal rounded-2xl border border-ink-200 bg-white p-5 sm:p-6">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-semibold text-lg sm:text-xl text-ink-900">Vocês atendem crianças?</h3>
+          <span class="faq-icon shrink-0 w-9 h-9 rounded-full bg-brand-cream grid place-items-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <p class="text-ink-500 text-base leading-relaxed mt-4">
+          Sim. Temos odontopediatra na equipe e estrutura preparada pra acolher os pequenos. Do primeiro dentinho às trocas, a gente cuida com calma e carinho.
+        </p>
+      </details>
+
+      <details class="faq-item reveal rounded-2xl border border-ink-200 bg-white p-5 sm:p-6">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-semibold text-lg sm:text-xl text-ink-900">Quanto tempo dura um implante?</h3>
+          <span class="faq-icon shrink-0 w-9 h-9 rounded-full bg-brand-cream grid place-items-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <p class="text-ink-500 text-base leading-relaxed mt-4">
+          Implantes feitos com técnica adequada e bem cuidados em casa podem durar por décadas. O acompanhamento periódico com seu dentista é o que garante essa durabilidade.
+        </p>
+      </details>
+
+      <details class="faq-item reveal rounded-2xl border border-ink-200 bg-white p-5 sm:p-6">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-semibold text-lg sm:text-xl text-ink-900">Preciso marcar ou posso ir direto?</h3>
+          <span class="faq-icon shrink-0 w-9 h-9 rounded-full bg-brand-cream grid place-items-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <p class="text-ink-500 text-base leading-relaxed mt-4">
+          O ideal é marcar pelo WhatsApp pra te atender no horário que combina contigo, sem fila. Em casos de urgência, fale com a gente que abrimos um encaixe.
+        </p>
+      </details>
+
+      <details class="faq-item reveal rounded-2xl border border-ink-200 bg-white p-5 sm:p-6">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-semibold text-lg sm:text-xl text-ink-900">A Sorria Goiás é uma rede confiável?</h3>
+          <span class="faq-icon shrink-0 w-9 h-9 rounded-full bg-brand-cream grid place-items-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <p class="text-ink-500 text-base leading-relaxed mt-4">
+          A Sorria Goiás é uma rede goiana com mais de 30 unidades pelo estado, atendendo há anos. A unidade Inhumas opera desde 2020 na praça central da cidade, com equipe registrada no CRO-GO.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="relative overflow-hidden bg-brand-ink text-white py-24 sm:py-32 lg:py-40">
+  <div aria-hidden="true" class="absolute inset-0 hero-mesh"></div>
+  <div aria-hidden="true" class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+
+  <div class="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
+    <p class="reveal text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-brand-yellow mb-6">
+      Sua avaliação te espera
+    </p>
+    <h2 class="reveal font-display font-bold text-white text-4xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[1.02]">
+      Pronto pra<br />
+      <span class="text-brand-yellow">voltar a sorrir?</span>
+    </h2>
+    <p class="reveal text-base sm:text-xl text-white/70 max-w-2xl mx-auto mt-6 sm:mt-8 leading-relaxed">
+      Sua avaliação é totalmente gratuita. Sem compromisso, sem pressão. Você decide o próximo passo.
+    </p>
+    <div class="reveal mt-10 sm:mt-12">
+      <a href="https://wa.me/5562996807670?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20gratuita"
+         target="_blank" rel="noopener"
+         class="cta-primary inline-flex items-center justify-center gap-3 px-8 sm:px-12 py-5 sm:py-6 rounded-3xl bg-brand-yellow text-brand-ink font-display font-bold text-lg sm:text-2xl shadow-[0_25px_60px_-10px_rgba(250,204,21,0.55)]">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4 7.94 7.94 0 0 0 5.1 15.91L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.01A7.94 7.94 0 0 0 20 11.95a7.9 7.9 0 0 0-2.4-5.63zm-5.55 12.2h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.49.65.67-2.43-.16-.25a6.59 6.59 0 0 1-1.01-3.51 6.6 6.6 0 0 1 11.27-4.67 6.55 6.55 0 0 1 1.93 4.67 6.6 6.6 0 0 1-6.6 6.6zm3.62-4.94c-.2-.1-1.17-.58-1.36-.65-.18-.07-.31-.1-.45.1-.13.2-.5.65-.62.78-.11.13-.23.15-.43.05a5.43 5.43 0 0 1-1.6-.99 6 6 0 0 1-1.1-1.38c-.12-.2 0-.31.09-.41.09-.1.2-.23.3-.35.1-.12.13-.2.2-.33.06-.13.03-.25-.02-.35-.05-.1-.45-1.09-.62-1.49-.16-.39-.33-.34-.45-.34l-.38-.01c-.13 0-.34.05-.52.25-.18.2-.69.67-.69 1.65 0 .97.71 1.92.81 2.05.1.13 1.4 2.13 3.4 2.99.47.2.85.32 1.14.42.48.15.92.13 1.27.08.39-.06 1.17-.48 1.34-.95.17-.46.17-.86.12-.95-.05-.09-.18-.14-.38-.24z"/></svg>
+        Agendar pelo WhatsApp
+      </a>
+      <p class="text-white/50 text-xs sm:text-sm mt-5">Sem cadastro, sem formulário longo. Direto na conversa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="bg-brand-offwhite border-t border-ink-200">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <!-- TODO: substituir pelo logo oficial -->
+        <div class="flex items-center gap-2">
+          <span class="w-9 h-9 rounded-2xl bg-brand-yellow grid place-items-center text-brand-ink font-display font-bold text-lg">S</span>
+          <span class="font-display font-semibold text-lg tracking-tight text-ink-900">Sorria Goiás · Inhumas</span>
+        </div>
+        <p class="text-ink-500 text-sm mt-4 max-w-sm leading-relaxed">
+          Centro Odontológico Sorria Goiás Inhumas LTDA<br />
+          CNPJ 38.318.773/0001-93<br />
+          Praça Belarmino Essado, 8 — Centro, Inhumas/GO · CEP 75.400-525
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="font-display font-semibold text-ink-900 text-sm uppercase tracking-wider">Navegação</h4>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="#especialidades" class="text-ink-500 hover:text-ink-900 transition">Especialidades</a></li>
+          <li><a href="#como-funciona" class="text-ink-500 hover:text-ink-900 transition">Como funciona</a></li>
+          <li><a href="#equipe" class="text-ink-500 hover:text-ink-900 transition">Equipe</a></li>
+          <li><a href="#localizacao" class="text-ink-500 hover:text-ink-900 transition">Localização</a></li>
+          <li><a href="#faq" class="text-ink-500 hover:text-ink-900 transition">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Redes -->
+      <div>
+        <h4 class="font-display font-semibold text-ink-900 text-sm uppercase tracking-wider">Fale com a gente</h4>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href="https://wa.me/5562996807670?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20gratuita"
+               target="_blank" rel="noopener" class="text-ink-500 hover:text-ink-900 transition inline-flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4 7.94 7.94 0 0 0 5.1 15.91L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.01A7.94 7.94 0 0 0 20 11.95a7.9 7.9 0 0 0-2.4-5.63z"/></svg>
+              WhatsApp (62) 99680-7670
+            </a>
+          </li>
+          <!-- TODO: confirmar URLs reais do Instagram e Facebook da unidade Inhumas -->
+          <li>
+            <a href="https://www.instagram.com/clinicasorriagoias/" target="_blank" rel="noopener" class="text-ink-500 hover:text-ink-900 transition inline-flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/clinicasorriagoias/" target="_blank" rel="noopener" class="text-ink-500 hover:text-ink-900 transition inline-flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              Facebook
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-ink-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-500">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
+        <span>© 2026 Sorria Goiás Inhumas. Todos os direitos reservados.</span>
+        <!-- TODO: criar e linkar página de política de privacidade (LGPD) -->
+        <a href="#" class="hover:text-ink-900 transition underline underline-offset-2">Política de privacidade</a>
+      </div>
+      <span>
+        Site desenvolvido por
+        <a href="#" class="font-semibold text-ink-900 hover:text-brand-mustard transition">Digital Herik</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FLOAT ============ -->
+<a href="https://wa.me/5562996807670?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20gratuita"
+   target="_blank" rel="noopener"
+   aria-label="Falar no WhatsApp"
+   class="wa-float fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-brand-yellow text-brand-ink grid place-items-center shadow-[0_15px_40px_-8px_rgba(250,204,21,0.55)]">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4 7.94 7.94 0 0 0 5.1 15.91L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.01A7.94 7.94 0 0 0 20 11.95a7.9 7.9 0 0 0-2.4-5.63zm-5.55 12.2h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.49.65.67-2.43-.16-.25a6.59 6.59 0 0 1-1.01-3.51 6.6 6.6 0 0 1 11.27-4.67 6.55 6.55 0 0 1 1.93 4.67 6.6 6.6 0 0 1-6.6 6.6zm3.62-4.94c-.2-.1-1.17-.58-1.36-.65-.18-.07-.31-.1-.45.1-.13.2-.5.65-.62.78-.11.13-.23.15-.43.05a5.43 5.43 0 0 1-1.6-.99 6 6 0 0 1-1.1-1.38c-.12-.2 0-.31.09-.41.09-.1.2-.23.3-.35.1-.12.13-.2.2-.33.06-.13.03-.25-.02-.35-.05-.1-.45-1.09-.62-1.49-.16-.39-.33-.34-.45-.34l-.38-.01c-.13 0-.34.05-.52.25-.18.2-.69.67-.69 1.65 0 .97.71 1.92.81 2.05.1.13 1.4 2.13 3.4 2.99.47.2.85.32 1.14.42.48.15.92.13 1.27.08.39-.06 1.17-.48 1.34-.95.17-.46.17-.86.12-.95-.05-.09-.18-.14-.38-.24z"/></svg>
+</a>
+
+<!-- ============ STICKY CTA MOBILE ============ -->
+<div id="sticky-cta-mobile" class="sticky-cta-mobile md:hidden fixed bottom-0 left-0 right-0 z-30 p-3 bg-brand-offwhite/95 backdrop-blur-md border-t border-ink-200">
+  <a href="https://wa.me/5562996807670?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20gratuita"
+     target="_blank" rel="noopener"
+     class="flex items-center justify-center gap-2 w-full py-4 rounded-3xl bg-brand-yellow text-brand-ink font-display font-bold text-base shadow-[0_15px_30px_-10px_rgba(250,204,21,0.55)]">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4 7.94 7.94 0 0 0 5.1 15.91L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.01A7.94 7.94 0 0 0 20 11.95a7.9 7.9 0 0 0-2.4-5.63z"/></svg>
+    Agendar avaliação grátis
+  </a>
+</div>
+
+<script src="assets/js/animations.js" defer></script>
+<script src="assets/js/faq.js" defer></script>
+
+</body>
+</html>
